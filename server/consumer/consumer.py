@@ -100,7 +100,7 @@ class MQTTConsumer:
         if not self.connect():
             logger.error("Failed to start MQTT consumer")
             return
-        
+
         try:
             logger.info("Starting MQTT consumer...")
             self.client.loop_forever()
