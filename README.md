@@ -17,21 +17,20 @@ A simple MQTT-based system for testing connectivity between IoT devices and a se
 
 ---
 
-## 🚀 Quick Start Guide
+## 🚀 Run the consumer project.
 
 ### **Step 1: Setup Environment Variables**
 
 ```bash
-cd server
+cd consumer
 cp .env.example .env
 ```
 
-Edit `.env` if you want to change the default passwords (optional for local testing).
+Edit `.env`.
 
-### **Step 2: Start the Server (Terminal 1)**
+### **Step 2: Start the Server**
 
 ```bash
-cd server
 make run
 ```
 
@@ -56,17 +55,29 @@ mqtt_consumer  Up
 postgres       Up        0.0.0.0:5432->5432/tcp
 ```
 
-### **Step 4: Start the Publisher (Terminal 2)**
+## 🎯 Run the publisher project.
 
-Open a new terminal and run:
+### **Step 1: Setup Environment Variables**
 
 ```bash
-# Install dependencies (first time only)
+cd publisher
+cp .env.example .env
+```
+
+Edit `.env`.
+
+### **Step 2: Start the server**
+
+Install dependencies.
+
+```bash
 python3 -m venv venv
 source /venv/bin/activate/
 
-pip install paho-mqtt
+pip install -r requirements.txt
+```
 
+```bash
 python3 publisher.py
 ```
 
@@ -84,7 +95,7 @@ This will send a ping **every 60 seconds** and show the response time.
 
 ## 📊 Monitoring Your System
 
-### **Watch Consumer Logs (Terminal 1)**
+### **Watch Consumer Logs**
 
 ```bash
 make logs
