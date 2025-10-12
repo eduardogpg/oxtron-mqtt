@@ -2,6 +2,9 @@
 include .env
 export
 
+shell:
+	docker exec -it mqtt_consumer /bin/sh
+
 run:
 	docker-compose up -d
 
@@ -30,9 +33,3 @@ db:
 
 db-query:
 	docker exec postgres psql -U $(POSTGRES_USER) -d $(POSTGRES_DB) -c "SELECT device_id, message_type, latency_ms, timestamp FROM ping_pong ORDER BY timestamp DESC LIMIT 10;"
-
-env-check:
-	@echo "Checking .env file..."
-	@test -f .env && echo "✅ .env file exists" || echo "❌ .env file missing! Copy .env.example to .env"
-	@echo "\nEnvironment variables loaded:"
-	@docker-compose config | grep -A 5 "environment:"

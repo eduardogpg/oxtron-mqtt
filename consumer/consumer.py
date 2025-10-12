@@ -5,7 +5,7 @@ import logging
 from datetime import datetime
 from paho.mqtt import client as mqtt_client
 from models import save_ping_pong
-import os
+from decouple import config
 
 logging.basicConfig(
     level=logging.INFO,
@@ -13,10 +13,10 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-MQTT_HOST = os.getenv('MQTT_HOST', 'localhost')
-MQTT_PORT = int(os.getenv('MQTT_PORT', 1883))
-MQTT_USER = os.getenv('MQTT_USER', 'pi_pub')
-MQTT_PASS = os.getenv('MQTT_PASS', 'change_me')
+MQTT_HOST = config('MQTT_HOST', default='localhost')
+MQTT_PORT = config('MQTT_PORT', default=1883, cast=int)
+MQTT_USER = config('MQTT_USER', default='pi_pub')
+MQTT_PASS = config('MQTT_PASS', default='change_me')
 
 PING_TOPIC = "device/+/ping"
 

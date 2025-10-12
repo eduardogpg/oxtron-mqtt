@@ -3,7 +3,7 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy import create_engine
 from datetime import datetime
-import os
+from decouple import config
 
 Base = declarative_base()
 
@@ -21,7 +21,7 @@ class PingPong(Base):
 
 def get_database_session():
     """Create database connection and return session"""
-    db_url = os.getenv('PG_DSN', 'postgresql://iotuser:secret@localhost:5432/iot')
+    db_url = config('PG_DSN', default='postgresql://iotuser:secret@localhost:5432/iot')
     # Fix the database URL format if it's in the old format
     if not db_url.startswith('postgresql://'):
         # Convert from "dbname=iot user=iotuser password=secret host=db" format
