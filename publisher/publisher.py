@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-import os
 import json
 import time
 import logging
+import threading
+
 from datetime import datetime
 from paho.mqtt import client as mqtt_client
-import threading
+
+from decouple import config
+from dotenv import load_dotenv
 
 logging.basicConfig(
     level=logging.INFO,
@@ -13,10 +16,12 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-MQTT_HOST = "104.248.119.77"
-MQTT_PORT = 1883
-MQTT_USER = os.getenv('MQTT_USER', 'pi_pub')
-MQTT_PASS = os.getenv('MQTT_PASS', 'change_me')
+load_dotenv()
+
+MQTT_HOST = config('MQTT_HOST', default='localhost')
+MQTT_PORT = config('MQTT_PORT', default=1883, cast=int)
+MQTT_USER = config('MQTT_USER', default='root')
+MQTT_PASS = config('MQTT_PASS', default='password')
 
 DEVICE_ID = "raspberry_pi_001"
 PING_TOPIC = f"device/{DEVICE_ID}/ping"
@@ -107,7 +112,7 @@ class RaspberryPublisher:
             self.client.disconnect()
 
 def main():
-    logger.info("Starting Raspberry Pi Pu")
+    logger.info("Starting Raspberry Pi Publisher")
     
     logger.info(f"Device ID: {DEVICE_ID}")
     logger.info(f"MQTT Host: {MQTT_HOST}:{MQTT_PORT}")
