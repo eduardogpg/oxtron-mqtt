@@ -1,0 +1,15 @@
+[Unit]
+Description=MQTT Raspberry Pi Publisher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/home/oxtron/projects/oxtron-mqtt/publisher
+ExecStart=/home/oxtron/projects/oxtron-mqtt/publisher/env/bin/python3 /home/oxtron/projects/oxtron-mqtt/publisher/publisher.py
+Restart=always
+RestartSec=5
+User=oxtron
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
