@@ -1,4 +1,4 @@
-# MQTT Ping-Pong System
+# MQTT System
 
 A simple MQTT-based system for testing connectivity between IoT devices and a server.
 
@@ -6,7 +6,7 @@ A simple MQTT-based system for testing connectivity between IoT devices and a se
 
 - **Publisher** sends "ping" messages every 60 seconds
 - **Consumer** receives "ping" and save the data in a Postgresql db.
-- **Database** stores all events with timestamps and latency
+- **Database** stores all events with timestamps.
 - **Mosquitto** MQTT broker handles message routing
 
 ## 📋 Prerequisites

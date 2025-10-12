@@ -11,6 +11,11 @@ stop:
 restart:
 	docker-compose restart
 
+hard-restart:
+	docker-compose down -v --remove-orphans
+	docker-compose build --no-cache
+	docker-compose up -d
+
 logs:
 	docker-compose logs -f consumer
 
