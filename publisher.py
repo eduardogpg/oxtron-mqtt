@@ -13,7 +13,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-MQTT_HOST = "localhost"
+MQTT_HOST = "104.248.119.77"
 MQTT_PORT = 1883
 MQTT_USER = os.getenv('MQTT_USER', 'pi_pub')
 MQTT_PASS = os.getenv('MQTT_PASS', 'change_me')
